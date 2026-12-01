@@ -1,0 +1,198 @@
+<html style="margin:0;padding:0;">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--negro:#1a1a1a;--gris-oscuro:#4a4a4a;--gris-medio:#8a8a8a;--gris-claro:#e4e4e4;--gris-barra:#d9d9d9;--linea:#c9c9c9;--ok-verde:#2e7d4f;--fondo:#ffffff;--borde-verde:#006633}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f2f0;color:var(--negro);line-height:1.5}
+.marco{max-width:800px;margin:0 auto;background:var(--fondo);border:4px double var(--borde-verde);position:relative;overflow:hidden}
+.marco::before{content:"";position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px solid var(--borde-verde);pointer-events:none}
+.logos-superior{display:flex;align-items:center;justify-content:space-between;padding:20px 30px 10px}
+.logos-superior div{text-align:center}
+.titulo-seccion{text-align:center;padding:10px 0;border-bottom:2px solid var(--borde-verde);margin:0 30px}
+.titulo-seccion h1{font-size:1.2rem;font-weight:700;margin:5px 0}
+.titulo-seccion p{font-size:0.9rem;margin:3px 0;color:var(--gris-oscuro)}
+.campo-seccion{margin:15px 30px}
+.etiqueta{background:var(--gris-barra);padding:4px 12px;font-size:0.85rem;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+.fila-datos{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--linea);font-size:0.9rem;flex-wrap:wrap;gap:4px}
+.fila-datos span:first-child{font-weight:500;color:var(--gris-oscuro)}
+.folio{text-align:right;margin:10px 30px 10px;font-size:0.75rem;color:var(--gris-medio)}
+.fecha-consulta{text-align:right;font-size:0.8rem;color:var(--gris-oscuro);padding:10px 30px 5px;border-bottom:1px solid var(--linea)}
+.validacion-box{margin:20px 30px;padding:15px;border:1px solid var(--linea);background:#f9f9f9;border-radius:6px}
+.validacion-box h3{font-size:0.9rem;margin:0 0 10px;color:var(--negro)}
+.input-folio{padding:8px 12px;font-size:0.9rem;border:1px solid var(--linea);border-radius:4px;width:100%;max-width:320px;margin-right:8px;margin-bottom:8px}
+.btn-validar{padding:8px 18px;background:var(--ok-verde);color:white;border:none;border-radius:4px;font-size:0.9rem;cursor:pointer}
+.btn-validar:hover{background:#266b42}
+.resultado{margin-top:12px;padding:10px;border-radius:4px;font-size:0.9rem;display:none}
+.resultado.valido{display:block;background:#eef5ee;border:1px solid #c9e0cc;color:var(--ok-verde)}
+.resultado.invalido{display:block;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+.info-firma{margin:15px 30px;font-size:0.78rem;line-height:1.4;color:var(--gris-oscuro)}
+.footer-texto{margin:15px 30px 25px;font-size:0.7rem;line-height:1.4;color:var(--gris-oscuro);text-align:justify}
+@media (max-width:640px){
+  .logos-superior{flex-wrap:wrap;gap:10px;justify-content:center;padding:15px 20px}
+  .campo-seccion,.validacion-box,.info-firma{margin:15px 20px}
+  .fila-datos{flex-direction:column;gap:2px}
+}
+</style>
+
+<script>
+// Hora y fecha en tiempo real — avanza cada segundo
+function actualizarFechaHora() {
+  const ahora = new Date();
+  const opciones = {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  };
+  const fechaFormateada = ahora.toLocaleDateString('es-MX', opciones);
+  const elemento = document.getElementById('fecha-actualizacion');
+  if (elemento) elemento.textContent = 'Fecha y hora: ' + fechaFormateada;
+}
+
+// Validación del folio
+const FOLIO_CORRECTO = 'hf5f4a9f-82af-42ab-72b3-72f9578f1h5j';
+
+function validarFolio() {
+  const entrada = document.getElementById('folio-input').value.trim();
+  const resultado = document.getElementById('resultado');
+  
+  if (entrada === FOLIO_CORRECTO) {
+    resultado.className = 'resultado valido';
+    resultado.innerHTML = '✅ <strong>Documento Válido</strong><br>Este certificado se encuentra registrado en el sistema educativo del Estado de Veracruz.';
+  } else if (entrada === '') {
+    resultado.style.display = 'none';
+  } else {
+    resultado.className = 'resultado invalido';
+    resultado.innerHTML = '❌ <strong>Folio No Encontrado</strong><br>Verifique que el número de folio sea correcto.';
+  }
+}
+
+// Inicializar
+document.addEventListener('DOMContentLoaded', function() {
+  actualizarFechaHora();
+  setInterval(actualizarFechaHora, 1000); // Se actualiza cada segundo
+  
+  const btn = document.getElementById('btn-validar');
+  const input = document.getElementById('folio-input');
+  btn.addEventListener('click', validarFolio);
+  input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') validarFolio();
+  });
+});
+</script>
+
+<div style="background-color:transparent;box-sizing:border-box;padding:20px;">
+  <div class="marco">
+
+    <!-- Fecha y hora en tiempo real -->
+    <div class="fecha-consulta" id="fecha-actualizacion">
+      Fecha y hora: cargando...
+    </div>
+
+    <!-- Logos superiores -->
+    <div class="logos-superior">
+      <div>
+        <div style="font-size:1.1rem;font-weight:700;color:#006633;">EDUCACIÓN</div>
+        <div style="font-size:0.8rem;color:#4a4a4a;">Gobierno del Estado de Veracruz</div>
+      </div>
+      <div>
+        <div style="font-size:1.3rem;font-weight:900;color:#006633;">CENTENARIO</div>
+        <div style="font-size:0.7rem;color:#4a4a4a;">1924 - 2024</div>
+      </div>
+    </div>
+
+    <!-- Título principal -->
+    <div class="titulo-seccion">
+      <h1>SISTEMA EDUCATIVO NACIONAL</h1>
+      <p>SECRETARÍA DE EDUCACIÓN DEL ESTADO DE VERACRUZ</p>
+      <p style="font-weight:600;margin-top:5px;">CERTIFICADO DE EDUCACIÓN BACHILLERATO</p>
+    </div>
+
+    <!-- Se expide a -->
+    <div class="campo-seccion">
+      <div class="etiqueta">Se expide a:</div>
+    </div>
+
+    <!-- Datos del alumno -->
+    <div class="campo-seccion">
+      <div class="etiqueta">Datos de la alumna o del alumno</div>
+      <div class="fila-datos">
+        <span>Nombre</span>
+        <span>VÍCTOR CHÁVEZ MEDINA</span>
+      </div>
+      <div class="fila-datos">
+        <span>CCT</span>
+        <span>CAMV950923HVDHD06</span>
+      </div>
+      <div class="fila-datos">
+        <span>CURP</span>
+        <span>CAMV950923HVDHD06</span>
+      </div>
+    </div>
+
+    <!-- Datos de la escuela -->
+    <div class="campo-seccion">
+      <div class="etiqueta">Datos de la Escuela e Institución</div>
+      <div class="fila-datos">
+        <span>Institución</span>
+        <span>UNIVERSIDAD POPULAR AUTÓNOMA DEL ESTADO DE VERACRUZ</span>
+      </div>
+      <div class="fila-datos">
+        <span>Clave de Centro de Trabajo</span>
+        <span>30UPRH088G</span>
+      </div>
+      <div class="fila-datos">
+        <span>Promedio final</span>
+        <span>9.0 NUEVE PUNTO CERO</span>
+      </div>
+    </div>
+
+    <!-- Datos de expedición -->
+    <div class="campo-seccion">
+      <div class="etiqueta">Datos de expedición</div>
+      <div class="fila-datos">
+        <span>Lugar de expedición</span>
+        <span>ORIZABA, VERACRUZ, MÉXICO</span>
+      </div>
+      <div class="fila-datos">
+        <span>Institución Educativa</span>
+        <span>PREPARATORIA UPAV SEDE INSTITUTO TECNOLÓGICO DE ORIZABA</span>
+      </div>
+      <div class="fila-datos">
+        <span>Fecha de emisión</span>
+        <span>03 de septiembre de 2024, 09:22:37</span>
+      </div>
+    </div>
+
+    <!-- Folio -->
+    <div class="folio">
+      <strong>Folio:</strong> hf5f4a9f-82af-42ab-72b3-72f9578f1h5j
+    </div>
+
+    <!-- Caja de validación -->
+    <div class="validacion-box">
+      <h3>🔍 Validar documento</h3>
+      <input type="text" id="folio-input" class="input-folio" placeholder="Ingresa el número de folio">
+      <button id="btn-validar" class="btn-validar">Validar</button>
+      <div id="resultado" class="resultado"></div>
+    </div>
+
+    <!-- Autoridad y sello -->
+    <div class="info-firma">
+      <strong>Autoridad educativa:</strong> Zenyazen Roberto Escobar García, Secretario de Educación del Estado de Veracruz.<br>
+      <strong>Autoridad del Plantel:</strong> M.I. Pedro Chávez Medina
+    </div>
+
+    <!-- Texto inferior -->
+    <div class="footer-texto">
+      El presente certificado de estudios es el único documento que da fe de la historia académica, expedido bajo su responsabilidad en la fecha de emisión. Se recomienda verificar su autenticidad ingresando el folio arriba indicado.
+    </div>
+
+  </div>
+  </div>
+  
